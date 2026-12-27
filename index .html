@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبطال العز.. شكرًا حماة الوطن | مبادرة يامال العز</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- خط Cairo العربي الواضح والجميل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --saudi-green: #006C35;
+      --saudi-green-dark: #004d26;
+      --saudi-gold: #D4AF37;
+      --cream-bg: #FDF8EC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 108, 53, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12) 0%, transparent 45%);
+      min-height: 100vh;
+      margin: 0;
+      color: #1B3022;
+      overflow-x: hidden;
+    }
+
+    /* تأثيرات الأزرار ثلاثية الأبعاد السهلة للأطفال */
+    .btn-primary {
+      background: linear-gradient(135deg, #007f3f 0%, #006C35 60%, #005228 100%);
+      border-bottom: 5px solid #003e1e;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(0, 108, 53, 0.45);
+    }
+    .btn-primary:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c352 0%, #D4AF37 60%, #b8911f 100%);
+      border-bottom: 5px solid #8f6e11;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(212, 175, 55, 0.45);
+    }
+    .btn-gold:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .option-card {
+      background: #ffffff;
+      border: 3px solid #e7e1d1;
+      border-bottom: 6px solid #d5ccb5;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .option-card:hover {
+      border-color: #D4AF37;
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 14px 28px -10px rgba(0, 108, 53, 0.18);
+    }
+    .option-card:active {
+      transform: translateY(2px) scale(0.98);
+      border-bottom-width: 3px;
+    }
+    .option-correct {
+      background: #e8f8ef !important;
+      border-color: #006C35 !important;
+      border-bottom-color: #004d26 !important;
+      animation: popSuccess 0.5s ease;
+    }
+    .option-wrong {
+      background: #fff5f5 !important;
+      border-color: #e57373 !important;
+      border-bottom-color: #c62828 !important;
+      animation: shakeGentle 0.45s ease;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    /* إطار الشهادة الفاخر */
+    .certificate-frame {
+      background: #fffdf7;
+      border: 10px solid #006C35;
+      box-shadow: inset 0 0 0 4px #D4AF37, inset 0 0 0 8px #fffdf7, inset 0 0 0 11px rgba(0, 108, 53, 0.25), 0 20px 50px -15px rgba(0, 77, 38, 0.28);
+      position: relative;
+    }
+
+    /* تنسيق الطباعة لإظهار الشهادة فقط بشكل أنيق */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #app-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      #certificate-screen {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .certificate-frame {
+        box-shadow: inset 0 0 0 4px #D4AF37, inset 0 0 0 8px #fffdf7, inset 0 0 0 11px rgba(0, 108, 53, 0.3) !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* كانفس القصاصات الملونة */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6">
+
+  <!-- كانفس القصاصات الملونة (Confetti) -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- زر كتم/تشغيل الصوت العائم -->
+  <button
+    id="sound-toggle"
+    onclick="toggleSound()"
+    aria-label="تشغيل أو كتم الصوت"
+    class="no-print fixed top-4 left-4 z-40 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm sm:text-base font-bold text-[#006C35] shadow-lg border-2 border-[#D4AF37] hover:scale-105 transition cursor-pointer"
+  >
+    <span id="sound-icon" class="text-xl">🔊</span>
+    <span id="sound-label" class="hidden sm:inline">الصوت يعمل</span>
+  </button>
+
+  <div id="app-wrapper" class="w-full max-w-4xl mx-auto">
+
+    <!-- ======================= 1. شاشة البداية ======================= -->
+    <section id="start-screen" class="animate-fade-in rounded-3xl bg-white p-6 sm:p-10 shadow-2xl border-4 border-[#006C35] text-center relative overflow-hidden">
+      <!-- شريط علوي ذهبي -->
+      <div class="absolute top-0 inset-x-0 h-3 bg-gradient-to-l from-[#006C35] via-[#D4AF37] to-[#006C35]"></div>
+
+      <!-- شعار المبادرة والروضة -->
+      <div class="inline-flex items-center gap-2 rounded-full bg-[#e8f8ef] px-5 py-2 text-sm sm:text-base font-extrabold text-[#006C35] border border-[#006C35]/20 mb-4 mt-2">
+        <span>🇸🇦</span>
+        <span>مبادرة يامال العز • يوم الاعتزاز بالجندي</span>
+      </div>
+
+      <p class="text-lg sm:text-2xl font-extrabold text-[#8a6a12] mb-2">
+        الروضة الملحقة بمجمع هالة بنت عوف التعليمي
+      </p>
+
+      <!-- أيقونات ترحيبية متحركة -->
+      <div class="flex items-center justify-center gap-4 text-5xl sm:text-6xl my-5 animate-float">
+        <span>✈️</span>
+        <span>🛡️</span>
+        <span>🚢</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-[#006C35] leading-tight mb-3">
+        أبطال العز.. شكرًا حماة الوطن
+      </h1>
+      <p class="text-base sm:text-xl font-semibold text-gray-600 max-w-2xl mx-auto mb-8">
+        لعبة تفاعلية ممتعة لأطفال الروضة! ساعد أبطالنا في البر والبحر والجو، واجمع النجوم لتحصل على شهادة شكر وتقدير باسمك 🌟
+      </p>
+
+      <!-- حقل إدخال اسم الطفل -->
+      <div class="max-w-md mx-auto mb-6">
+        <label for="child-name-input" class="block text-lg sm:text-xl font-extrabold text-[#004d26] mb-2">
+          ✨ اكتب اسم البطل أو البطلة هنا:
+        </label>
+        <input
+          id="child-name-input"
+          type="text"
+          maxlength="40"
+          placeholder="مثال: سارة محمد / خالد أحمد"
+          class="w-full rounded-2xl border-3 border-[#D4AF37] bg-[#FDF8EC] px-5 py-4 text-center text-xl sm:text-2xl font-bold text-[#004d26] placeholder:text-gray-400 focus:outline-none focus:ring-4 focus:ring-[#006C35]/25"
+        />
+        <p id="name-error" class="hidden mt-2 text-sm sm:text-base font-bold text-red-600">
+          فضلاً اكتب اسمك الجميل يا بطل لنبدأ اللعب 🌟
+        </p>
+      </div>
+
+      <!-- زر ابدأ اللعب -->
+      <button
+        onclick="startGame()"
+        class="btn-primary inline-flex items-center justify-center gap-3 rounded-2xl px-10 sm:px-14 py-4 sm:py-5 text-2xl sm:text-3xl font-black text-white shadow-xl cursor-pointer w-full sm:w-auto"
+      >
+        <span>ابدأ اللعب</span>
+        <span>🚀</span>
+      </button>
+
+      <div class="mt-8 pt-5 border-t border-dashed border-[#D4AF37]/60 text-sm sm:text-base font-bold text-gray-600">
+        مديرة الروضة: <span class="text-[#006C35] font-extrabold">أحلام الشيخ</span>
+      </div>
+    </section>
+
+    <!-- ======================= 2. شاشة اللعب والأسئلة ======================= -->
+    <section id="quiz-screen" class="hidden animate-fade-in">
+      <!-- شريط التقدم وعداد النجوم -->
+      <div class="rounded-2xl bg-white p-4 sm:p-5 shadow-md border-2 border-[#D4AF37]/70 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="rounded-xl bg-[#006C35] px-3.5 py-1.5 text-sm sm:text-base font-extrabold text-white" id="question-counter">
+              السؤال 1 من 6
+            </span>
+            <span class="rounded-xl bg-[#FDF8EC] border border-[#D4AF37] px-3.5 py-1.5 text-sm sm:text-base font-bold text-[#004d26]" id="question-category">
+              حماة الجو
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-lg sm:text-2xl font-extrabold text-[#b8911f]" id="stars-container" aria-label="عداد النجوم">
+            <!-- تُملأ النجوم ديناميكياً -->
+          </div>
+        </div>
+        <!-- شريط التقدم -->
+        <div class="w-full h-4 bg-[#efe8d5] rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-[#D4AF37] to-[#006C35] rounded-full transition-all duration-500" style="width: 16.6%;"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال -->
+      <div class="rounded-3xl bg-white p-6 sm:p-9 shadow-2xl border-4 border-[#006C35] text-center">
+        <!-- الرمز التعبيري الرئيسي للسؤال -->
+        <div id="question-emoji" class="text-6xl sm:text-8xl mb-4 animate-float select-none">
+          ✈️
+        </div>
+
+        <!-- نص السؤال -->
+        <h2 id="question-text" class="text-2xl sm:text-3xl font-black text-[#004d26] leading-relaxed max-w-2xl mx-auto mb-7">
+          <!-- يُملأ ديناميكياً -->
+        </h2>
+
+        <!-- شبكة الخيارات -->
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-3xl mx-auto">
+          <!-- تُملأ ديناميكياً -->
+        </div>
+
+        <!-- رسالة التشجيع / التنبيه اللطيف -->
+        <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 text-xl sm:text-2xl font-black transition-all">
+          <!-- تُملأ ديناميكياً -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3. شاشة النهاية (الشهادة) ======================= -->
+    <section id="certificate-screen" class="hidden animate-fade-in">
+      <!-- الشهادة القابلة للطباعة -->
+      <div class="certificate-frame rounded-3xl p-6 sm:p-10 md:p-12 text-center">
+        <!-- زخارف زوايا بسيطة -->
+        <div class="flex items-center justify-between text-2xl sm:text-3xl mb-2 select-none">
+          <span>🌟</span>
+          <span class="text-sm sm:text-lg font-extrabold text-[#006C35] bg-[#e8f8ef] px-4 py-1 rounded-full border border-[#006C35]/20">
+            🇸🇦 مبادرة يامال العز • يوم الاعتزاز بالجندي
+          </span>
+          <span>🌟</span>
+        </div>
+
+        <p class="text-base sm:text-xl font-extrabold text-[#8a6a12] mt-3">
+          الروضة الملحقة بمجمع هالة بنت عوف التعليمي
+        </p>
+
+        <div class="text-5xl sm:text-6xl my-3 select-none">🏆</div>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-[#006C35] mb-3">
+          شهادة شكر واعتزاز
+        </h1>
+
+        <p class="text-lg sm:text-xl font-bold text-gray-600 mb-3">
+          تُمنح بكل فخر واعتزاز للبطل / للبطلة:
+        </p>
+
+        <!-- اسم الطفل -->
+        <div class="my-4 inline-block min-w-[260px] sm:min-w-[380px] border-b-4 border-dashed border-[#D4AF37] pb-2 px-6">
+          <span id="cert-child-name" class="text-3xl sm:text-5xl font-black text-[#004d26]">
+            بطل الروضة
+          </span>
+        </div>
+
+        <!-- نص الشكر -->
+        <p class="text-base sm:text-xl font-bold text-[#1B3022] leading-relaxed max-w-2xl mx-auto mt-4 mb-5">
+          لمشاركته الرائعة في لعبة <strong>«أبطال العز.. شكرًا حماة الوطن»</strong>،
+          وتقديرًا لمشاعره الصادقة تجاه جنودنا البواسل الذين يحمون وطننا في
+          <strong>البر والبحر والجو</strong>.
+        </p>
+
+        <!-- العبارة الوطنية -->
+        <div class="inline-block rounded-2xl bg-[#006C35] px-6 py-3 text-lg sm:text-2xl font-black text-[#fde68a] shadow-md mb-6">
+          «شكرًا لكم.. يامال العز! دام عزك يا وطن 🇸🇦»
+        </div>
+
+        <!-- صف النجوم المكتسبة -->
+        <div class="flex items-center justify-center gap-2 text-2xl sm:text-3xl mb-6" aria-label="جميع النجوم">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <!-- التوقيع والتاريخ -->
+        <div class="flex flex-col sm:flex-row items-center justify-around gap-4 pt-5 border-t-2 border-[#D4AF37]/40 text-base sm:text-xl font-extrabold text-[#004d26]">
+          <div>
+            <p class="text-sm text-gray-500 font-bold">مديرة الروضة</p>
+            <p class="text-xl sm:text-2xl text-[#006C35]">أحلام الشيخ</p>
+          </div>
+          <div class="hidden sm:block text-3xl text-[#D4AF37]">✦</div>
+          <div>
+            <p class="text-sm text-gray-500 font-bold">التاريخ</p>
+            <p id="cert-date" class="text-lg sm:text-xl text-[#006C35]"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار الإجراءات (تُخفى عند الطباعة) -->
+      <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-4 mt-6">
+        <button
+          onclick="window.print()"
+          class="btn-primary inline-flex items-center justify-center gap-3 rounded-2xl px-8 py-4 text-xl sm:text-2xl font-black text-white shadow-lg cursor-pointer w-full sm:w-auto"
+        >
+          <span>🖨️</span>
+          <span>طباعة / حفظ الشهادة</span>
+        </button>
+
+        <button
+          onclick="restartGame()"
+          class="btn-gold inline-flex items-center justify-center gap-3 rounded-2xl px-8 py-4 text-xl sm:text-2xl font-black text-[#003e1e] shadow-lg cursor-pointer w-full sm:w-auto"
+        >
+          <span>🔄</span>
+          <span>العب مرة أخرى</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // بيانات الأسئلة الستة المخصصة لأطفال الروضة (مبادرة يامال العز)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        category: 'حماة الجو',
+        emoji: '✈️',
+        text: 'الجندي البطل يحلق بطائرته عاليًا ليحمي سماء وطننا.. أين مكان الطائرة؟',
+        options: [
+          { label: 'السماء والسحاب', emoji: '☁️', correct: true },
+          { label: 'البحر والماء', emoji: '🌊', correct: false },
+          { label: 'الجبال', emoji: '⛰️', correct: false }
+        ]
+      },
+      {
+        category: 'حماة البحر',
+        emoji: '🚢',
+        text: 'الجندي البطل يقود سفينته في الماء ليحمي حدودنا البحرية.. أين مكان السفينة؟',
+        options: [
+          { label: 'السماء', emoji: '☁️', correct: false },
+          { label: 'البحر', emoji: '🌊', correct: true },
+          { label: 'الصحراء', emoji: '🏜️', correct: false }
+        ]
+      },
+      {
+        category: 'حماة البر',
+        emoji: '🛡️',
+        text: 'الجنود الأبطال يقفون معًا ويرصدون الطرق بين الجبال لحماية أرضنا.. أين يقفون؟',
+        options: [
+          { label: 'السماء', emoji: '☁️', correct: false },
+          { label: 'البحر', emoji: '🌊', correct: false },
+          { label: 'الجبال والأرض', emoji: '⛰️', correct: true }
+        ]
+      },
+      {
+        category: 'قيمنا الجميلة',
+        emoji: '🇸🇦',
+        text: 'عندما ننام في بيوتنا بأمان، ماذا يفعل جنودنا على الحدود؟',
+        options: [
+          { label: 'يسهرون ويحرسون وطننا', emoji: '🌙', correct: true },
+          { label: 'ينامون ويتركون الحدود', emoji: '😴', correct: false }
+        ]
+      },
+      {
+        category: 'شكر وامتنان',
+        emoji: '💝',
+        text: 'نريد أن نرسل رسالة جميلة لجنودنا البواسل في مبادرة «يامال العز».. ماذا نختار؟',
+        options: [
+          { label: 'بطاقة قلب وعلم «شكرًا لكم.. يامال العز»', emoji: '💌', correct: true },
+          { label: 'ورقة ممزقة', emoji: '🗑️', correct: false }
+        ]
+      },
+      {
+        category: 'أبناء الأبطال',
+        emoji: '🏅',
+        text: 'زميلنا في الروضة والده جندي يدافع عن الوطن.. كيف نتعامل معه؟',
+        options: [
+          { label: 'نعتز به ونصفق له ونعطيه شهادة تقدير', emoji: '👏', correct: true },
+          { label: 'نتجاهله', emoji: '🙈', correct: false }
+        ]
+      }
+    ];
+
+    // متغيرات حالة اللعبة
+    let currentIndex = 0;
+    let starsEarned = 0;
+    let childName = '';
+    let isLocked = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // =========================================================================
+    // المؤثرات الصوتية المدمجة باستخدام Web Audio API (بدون أي ملفات خارجية)
+    // =========================================================================
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'triangle', volume = 0.22) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + startOffset + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startOffset);
+      osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+    }
+
+    // نغمة فرح عند الإجابة الصحيحة
+    function playCorrectSound() {
+      playTone(523.25, 0.00, 0.16, 'triangle', 0.22); // C5
+      playTone(659.25, 0.12, 0.16, 'triangle', 0.22); // E5
+      playTone(783.99, 0.24, 0.28, 'triangle', 0.24); // G5
+      playTone(1046.5, 0.36, 0.35, 'sine', 0.18);     // C6
+    }
+
+    // نغمة تشجيعية لطيفة عند الخطأ (بدون تنفير)
+    function playTryAgainSound() {
+      playTone(349.23, 0.00, 0.18, 'sine', 0.16); // F4
+      playTone(293.66, 0.15, 0.26, 'sine', 0.14); // D4
+    }
+
+    // لحن احتفالي عند الفوز واستلام الشهادة
+    function playVictorySound() {
+      const notes = [
+        { f: 523.25, t: 0.00, d: 0.18 },
+        { f: 659.25, t: 0.15, d: 0.18 },
+        { f: 783.99, t: 0.30, d: 0.18 },
+        { f: 1046.5, t: 0.48, d: 0.42 },
+        { f: 783.99, t: 0.72, d: 0.16 },
+        { f: 1046.5, t: 0.90, d: 0.65 }
+      ];
+      notes.forEach(n => playTone(n.f, n.t, n.d, 'triangle', 0.22));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'الصوت يعمل' : 'الصوت مكتوم';
+      if (soundEnabled) {
+        playTone(587.33, 0, 0.12, 'sine', 0.15);
+      }
+    }
+
+    // =========================================================================
+    // احتفالية القصاصات الملونة (Confetti)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 70) {
+      const colors = ['#006C35', '#D4AF37', '#2ecc71', '#f1c40f', '#ffffff', '#e67e22'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimationId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 40);
+      if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimationId = null;
+      }
+    }
+
+    // =========================================================================
+    // منطق اللعبة والتنقل بين الشاشات
+    // =========================================================================
+    function startGame() {
+      const input = document.getElementById('child-name-input');
+      const errorMsg = document.getElementById('name-error');
+      const enteredName = input.value.trim();
+
+      if (!enteredName) {
+        errorMsg.classList.remove('hidden');
+        input.focus();
+        playTryAgainSound();
+        return;
+      }
+
+      errorMsg.classList.add('hidden');
+      childName = enteredName;
+      currentIndex = 0;
+      starsEarned = 0;
+      isLocked = false;
+
+      // تفعيل الصوت بعد تفاعل المستخدم الأول
+      getAudioContext();
+      playTone(523.25, 0, 0.14, 'triangle', 0.18);
+
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('certificate-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    // السماح بالضغط على Enter لبدء اللعب
+    document.getElementById('child-name-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startGame();
+    });
+
+    function updateStarsUI() {
+      const container = document.getElementById('stars-container');
+      let html = '';
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (i < starsEarned) {
+          html += `<span title="نجمة مكتسبة">⭐</span>`;
+        } else {
+          html += `<span class="opacity-25 grayscale">⭐</span>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function renderQuestion() {
+      isLocked = false;
+      const q = QUESTIONS[currentIndex];
+
+      document.getElementById('question-counter').textContent = `السؤال ${currentIndex + 1} من ${QUESTIONS.length}`;
+      document.getElementById('question-category').textContent = q.category;
+      document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById('question-emoji').textContent = q.emoji;
+      document.getElementById('question-text').textContent = q.text;
+
+      const feedback = document.getElementById('feedback-box');
+      feedback.classList.add('hidden');
+      feedback.className = 'hidden mt-6 rounded-2xl p-4 text-xl sm:text-2xl font-black transition-all';
+
+      const grid = document.getElementById('options-grid');
+      // تعديل عدد الأعمدة تلقائيًا (عمودان عند وجود خيارين، 3 أعمدة عند وجود 3 خيارات)
+      grid.className = q.options.length === 2
+        ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto'
+        : 'grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-3xl mx-auto';
+
+      grid.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center gap-3 cursor-pointer min-h-[145px] sm:min-h-[175px]';
+        btn.innerHTML = `
+          <span class="text-5xl sm:text-6xl select-none">${opt.emoji}</span>
+          <span class="text-lg sm:text-xl font-extrabold text-[#1B3022] leading-snug">${opt.label}</span>
+        `;
+        btn.onclick = () => handleAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      updateStarsUI();
+    }
+
+    function handleAnswer(option, buttonEl) {
+      if (isLocked) return;
+      const feedback = document.getElementById('feedback-box');
+
+      if (option.correct) {
+        isLocked = true;
+        starsEarned++;
+        updateStarsUI();
+        buttonEl.classList.add('option-correct');
+
+        playCorrectSound();
+        launchConfetti(55);
+
+        feedback.textContent = `أحسنت يا بطل! إجابة رائعة يا ${childName} 🌟`;
+        feedback.className = 'mt-6 rounded-2xl p-4 text-xl sm:text-2xl font-black bg-[#e8f8ef] text-[#006C35] border-2 border-[#006C35] animate-fade-in';
+
+        setTimeout(() => {
+          currentIndex++;
+          if (currentIndex < QUESTIONS.length) {
+            renderQuestion();
+          } else {
+            showCertificate();
+          }
+        }, 1400);
+      } else {
+        buttonEl.classList.remove('option-wrong');
+        void buttonEl.offsetWidth; // إعادة تشغيل الأنيميشن
+        buttonEl.classList.add('option-wrong');
+
+        playTryAgainSound();
+
+        feedback.textContent = 'حاول مرة أخرى يا بطل! 💪 أنت ذكي وتستطيع!';
+        feedback.className = 'mt-6 rounded-2xl p-4 text-xl sm:text-2xl font-black bg-[#fff8e1] text-[#b45309] border-2 border-[#f59e0b] animate-fade-in';
+      }
+    }
+
+    function showCertificate() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('certificate-screen').classList.remove('hidden');
+
+      document.getElementById('cert-child-name').textContent = childName;
+      const today = new Date();
+      document.getElementById('cert-date').textContent = today.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      playVictorySound();
+      launchConfetti(140);
+    }
+
+    function restartGame() {
+      currentIndex = 0;
+      starsEarned = 0;
+      isLocked = false;
+      document.getElementById('certificate-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      document.getElementById('child-name-input').value = childName;
+    }
+  </script>
+</body>
+</html>
